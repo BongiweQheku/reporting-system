@@ -1,24 +1,72 @@
-import logo from './logo.svg';
-import './App.css';
+// src/App.js
+import React from "react";
+import { Routes, Route } from "react-router-dom";
+
+import Login from "./components/Login";
+import ProtectedRoute from "./components/ProtectedRoute";
+
+import StudentDashboard from "./components/StudentDashboard";
+import LecturerDashboard from "./components/LecturerDashboard";
+import PRLDashboard from "./components/PRLDashboard";
+import LectureReportForm from "./components/LectureReportForm";
+import PLDashboard from "./components/PLDashboard";
+import "./App.css";
+
+
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Routes>
+      {/* Login */}
+      <Route path="/" element={<Login />} />
+
+      {/* Protected Dashboards */}
+      <Route
+        path="/student"
+        element={
+          <ProtectedRoute role="student">
+            <StudentDashboard />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/student"
+        element={
+          <ProtectedRoute role="student">
+            <LectureReportForm />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/lecturer"
+        element={
+          <ProtectedRoute role="lecturer">
+            <LecturerDashboard />
+          </ProtectedRoute>
+        }
+        
+      
+      />
+      <Route
+        path="/prl"
+        element={
+          <ProtectedRoute role="prl">
+            <PRLDashboard />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/pl"
+        element={
+          <ProtectedRoute role="pl">
+            <PLDashboard />
+          </ProtectedRoute>
+        }
+      />
+
+      {/* Fallback */}
+      <Route path="*" element={<Login />} />
+    </Routes>
   );
 }
 
