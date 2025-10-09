@@ -1,13 +1,13 @@
 {
   "files": {
     "main.css": "/reporting-system/static/css/main.ff0bd57c.css",
-    "main.js": "/reporting-system/static/js/main.b17be95f.js",
+    "main.js": "/reporting-system/static/js/main.40a6e0ed.js",
     "index.html": "/reporting-system/index.html",
     "main.ff0bd57c.css.map": "/reporting-system/static/css/main.ff0bd57c.css.map",
-    "main.b17be95f.js.map": "/reporting-system/static/js/main.b17be95f.js.map"
+    "main.40a6e0ed.js.map": "/reporting-system/static/js/main.40a6e0ed.js.map"
   },
   "entrypoints": [
     "static/css/main.ff0bd57c.css",
-    "static/js/main.b17be95f.js"
+    "static/js/main.40a6e0ed.js"
   ]
 }
